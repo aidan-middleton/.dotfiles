@@ -234,7 +234,7 @@ hl.config({
         disable_hyprland_logo      = true,  -- If true disables the random hyprland logo / anime girl background. :(
         disable_splash_rendering   = true,
         background_color           = "#000000",
-        initial_workspace_tracking = 2,
+        -- initial_workspace_tracking = 2,
         enable_swallow             = true,
         swallow_regex              = "^(kitty)$",
         font_family                = "ComicCode Nerd Font"

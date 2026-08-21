@@ -1,19 +1,19 @@
 // Base Colors
 $black:         #000000;
-$white:         #FFFFFF;
-$dark_gray:     #222222;
-$red:           #ff0000;
-$dark_red:      #800000;
-$green:         #00ff00;
-$dark_green:    #008000;
-$blue:          #0000ff;
-$dark_blue:     #000080;
-$yellow:        #ffff00;
-$dark_yellow:   #808000;
-$magenta:       #ff00ff;
-$dark_magenta:  #800080;
-$cyan:          #00ffff;
-$dark_cyan:     #008080;
+$white:         #F8F8F2;
+$dark_gray:     #2C2B31;
+$red:           #FF5555;
+$dark_red:      #612020;
+$green:         #50FA7B;
+$dark_green:    #1e5f2f;
+$blue:          #BD93F9;
+$dark_blue:     #48385F;
+$yellow:        #F1FA8C;
+$dark_yellow:   #5c5f35;
+$magenta:       #FF79C6;
+$dark_magenta:  #612e4b;
+$cyan:          #8BE9FD;
+$dark_cyan:     #355960;
 
 // Workspace Colors
 $ws-active-0:   $red;
@@ -87,4 +87,47 @@ window.bar {
 
 .urgent-icon, .bell-icon {
   margin-right: 2px;
+}
+
+// Tray menu popovers
+popover {
+  > contents {
+    background-color: #000000;
+    color: #F8F8F2;
+    border: 1px solid #44475A;
+    border-radius: 0;
+    padding: 4px;
+  }
+
+  > arrow {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+  }
+}
+
+menuitem {
+  padding: 6px 10px;
+  border-radius: 0;
+  color: #F8F8F2;
+
+  &:hover {
+    background-color: #191A21;
+  }
+}
+
+modelbutton {
+  color: #F8F8F2;
+  &:hover {
+    background-color: #191A21;
+  }
+}
+
+popover separator {
+  min-height: 1px;
+  background-color: #44475A;
+  margin: 4px 1px;
 }

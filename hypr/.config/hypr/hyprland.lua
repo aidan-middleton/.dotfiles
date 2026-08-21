@@ -34,9 +34,10 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
+local icon_theme = "Papirus"
 local terminal = "kitty"
 local fileManager = terminal .. " -e " .. "yazi"
-local menu = "rofi -show-icons -icon-theme Papirus -show drun"
+local menu = "rofi -show-icons -icon-theme " .. icon_theme .. " -show drun"
 local window = "rofi -show-icons -show window"
 local screenshot = "slurp | grim -g - - | wl-copy"
 
@@ -48,14 +49,15 @@ local screenshot = "slurp | grim -g - - | wl-copy"
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd("xrandr --output DP-1 --primary")
-    hl.exec_cmd("eww open bar")
+    hl.exec_cmd("ags run")
+    hl.exec_cmd("xembedsniproxy")
 end)
 
 hl.on("config.reloaded", function ()
-    hl.exec_cmd("eww reload")
+    hl.exec_cmd("ags quit; ags run")
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Dracula'")
     hl.exec_cmd("gsettings set org.gnome.desktop.wm.preferences theme 'Dracula'")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme 'Papirus'")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme '" .. icon_theme .. "'")
 end)
 
 -------------------------------
@@ -295,14 +297,14 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Return",  hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M",      hl.dsp.exit())
--- hl.bind(mainMod .. " + E",   hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + E",   hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Tab",    hl.dsp.exec_cmd(window))
 hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J",   hl.dsp.layout("togglesplit")) -- dwindle
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
-hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd("eww reload"))
+hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd("ags quit; ags run"))
 hl.bind(mainMod .. " + g",      hl.dsp.group.toggle())
 
 -- Move focus with mainMod + arrow keys
@@ -354,11 +356,6 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-
--- Show widget on press
--- hl.bind("SUPER_L", hl.dsp.exec_cmd("eww open menu --screen $(hyprctl activeworkspace -j | jq -r '.monitorID')"))
--- Hide widget on release
--- hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("eww close menu"), { release = true })
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -415,6 +412,7 @@ hl.layer_rule({
     name  = "layerrule-rofiBlur",
     match = { namespace = "rofi" },
     blur  = true,
+    no_anim = true
 })
 
 -- Ignore maximize requests from apps.

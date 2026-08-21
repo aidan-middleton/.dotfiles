@@ -1,4 +1,5 @@
 import AstalHyprland from "gi://AstalHyprland?version=0.1"
+import AstalTray from "gi://AstalTray?version=0.1"
 import AstalWp from "gi://AstalWp?version=0.1"
 import GLib from "gi://GLib?version=2.0"
 import Gio from "gi://Gio?version=2.0"
@@ -17,16 +18,13 @@ const [urgentIds, setUrgentIds] = createState(new Set<number>())
 const [bellIds, setBellIds] = createState(new Set<number>())
 
 function findDesktopInfo(wmClass: string): GioUnix.DesktopAppInfo | null {
-    const direct = GioUnix.DesktopAppInfo.new(`${wmClass}.desktop`)
-    if (direct) return direct
-
-    return (
-        (Gio.AppInfo.get_all()
-            .find((info): info is GioUnix.DesktopAppInfo =>
-                    info instanceof GioUnix.DesktopAppInfo
-                    && info.get_startup_wm_class() === wmClass,
-            ) as GioUnix.DesktopAppInfo | undefined) ?? null
+    const byWmClass = Gio.AppInfo.get_all().find(
+        (info): info is GioUnix.DesktopAppInfo =>
+            info instanceof GioUnix.DesktopAppInfo && info.get_startup_wm_class() === wmClass,
     )
+    if (byWmClass) return byWmClass
+
+    return GioUnix.DesktopAppInfo.new(`${wmClass}.desktop`)
 }
 
 function classIcon(wmClass: string): Gio.Icon {
@@ -34,7 +32,8 @@ function classIcon(wmClass: string): Gio.Icon {
     if (cached) return cached
 
     const icon =
-        findDesktopInfo(wmClass)?.get_icon() ?? Gio.ThemedIcon.new_with_default_fallbacks(wmClass.toLowerCase())
+        findDesktopInfo(wmClass)?.get_icon() ??
+        Gio.ThemedIcon.new_from_names([wmClass, wmClass.toLowerCase(), "application-x-executable"])
 
     cache.set(wmClass, icon)
     return icon
@@ -105,6 +104,21 @@ const time = createPoll("", 1000, () =>
 const audio = AstalWp.get_default()!.audio
 const volume = createBinding(audio, "defaultSpeaker", "volume").as((v) => Math.round(v * 100))
 
+const tray = AstalTray.get_default()!
+const trayItems = createBinding(tray, "items")
+
+function TrayItem({item}: { item: AstalTray.TrayItem }) {
+    return (
+        <menubutton
+            $={(self) => self.insert_action_group("dbusmenu", item.actionGroup)}
+            tooltipMarkup={createBinding(item, "tooltipMarkup")}
+            menuModel={item.menuModel}
+        >
+            <image gicon={createBinding(item, "gicon")} pixelSize={16}/>
+        </menubutton>
+    )
+}
+
 function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
     const active = createComputed(() => focusedId() === ws.id)
     const urgent = createComputed(() => urgentIds().has(ws.id))
@@ -121,12 +135,14 @@ function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
             <box spacing={5}>
                 <label class="urgent-icon" visible={urgent} label=""/>
                 <label class="bell-icon" visible={bell} label=""/>
-                <label label={ws.name}/>
+                <label label={createBinding(ws, "name")}/>
                 <box spacing={2} visible={hasClients}>
                     <label label="["/>
-                    <For each={clients}>
-                        {(client) => <image gicon={classIcon(client.class)} pixelSize={12}/>}
-                    </For>
+                    <box spacing={2}>
+                        <For each={clients}>
+                            {(client) => <image gicon={classIcon(client.class)} pixelSize={12}/>}
+                        </For>
+                    </box>
                     <label label="]"/>
                 </box>
             </box>
@@ -172,6 +188,9 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
                 </box>
                 <box $type="center"/>
                 <box class="sidestuff" $type="end" halign={Gtk.Align.END} spacing={10}>
+                    <box class="tray" spacing={6}>
+                        <For each={trayItems}>{(item) => <TrayItem item={item}/>}</For>
+                    </box>
                     <Metric
                         label="VOL"
                         value={volume}

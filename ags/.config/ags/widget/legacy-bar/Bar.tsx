@@ -17,6 +17,13 @@ const hypr = AstalHyprland.get_default()!
 const [urgentIds, setUrgentIds] = createState(new Set<number>())
 const [bellIds, setBellIds] = createState(new Set<number>())
 
+function focusWorkspace(id: number) {
+    Gio.Subprocess.new(
+        ["hyprctl", "dispatch", `hl.dsp.focus({ workspace = ${id} })`],
+        Gio.SubprocessFlags.NONE,
+    )
+}
+
 function findDesktopInfo(wmClass: string): GioUnix.DesktopAppInfo | null {
     const byWmClass = Gio.AppInfo.get_all().find(
         (info): info is GioUnix.DesktopAppInfo =>
@@ -46,7 +53,6 @@ function clearFlags(id: number) {
 }
 
 
-const focusedId = createBinding(hypr, "focusedWorkspace", "id")
 const workspaces = createBinding(hypr, "workspaces").as((list) =>
     [...list].sort((a, b) => a.id - b.id),
 )
@@ -120,7 +126,8 @@ function TrayItem({item}: { item: AstalTray.TrayItem }) {
 }
 
 function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
-    const active = createComputed(() => focusedId() === ws.id)
+    const monitorActiveId = createBinding(ws, "monitor", "activeWorkspace", "id")
+    const active = createComputed(() => monitorActiveId() === ws.id)
     const urgent = createComputed(() => urgentIds().has(ws.id))
     const bell = createComputed(() => bellIds().has(ws.id))
     const monitorId = createBinding(ws, "monitor", "id")
@@ -131,19 +138,15 @@ function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
     )
 
     return (
-        <button class={className} onClicked={() => ws.focus()}>
-            <box spacing={5}>
+        <button class={className} onClicked={() => focusWorkspace(ws.id)}>
+            <box spacing={4}>
                 <label class="urgent-icon" visible={urgent} label=""/>
                 <label class="bell-icon" visible={bell} label=""/>
                 <label label={createBinding(ws, "name")}/>
-                <box spacing={2} visible={hasClients}>
-                    <label label="["/>
-                    <box spacing={2}>
-                        <For each={clients}>
-                            {(client) => <image gicon={classIcon(client.class)} pixelSize={12}/>}
-                        </For>
-                    </box>
-                    <label label="]"/>
+                <box class="clients" spacing={2} visible={hasClients}>
+                    <For each={clients}>
+                        {(client) => <image gicon={classIcon(client.class)} pixelSize={12}/>}
+                    </For>
                 </box>
             </box>
         </button>
@@ -183,7 +186,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
             application={app}
         >
             <centerbox cssName="centerbox">
-                <box class="workspaces" $type="start" spacing={10}>
+                <box class="workspaces" $type="start" spacing={2}>
                     <For each={workspaces}>{(ws) => <WorkspaceButton ws={ws}/>}</For>
                 </box>
                 <box $type="center"/>

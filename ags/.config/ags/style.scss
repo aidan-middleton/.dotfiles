@@ -63,26 +63,41 @@ window.bar {
 }
 
 // Workspaces
+.workspaces {
+  padding: 2px;
+}
+
 .workspace {
+  padding: 0px 6px;
+  border-radius: 6px;
+
   &.active {
-    &.ws0 { color: $ws-active-0; }
-    &.ws1 { color: $ws-active-1; }
-    &.ws2 { color: $ws-active-2; }
-    &.ws3 { color: $ws-active-3; }
-    &.ws4 { color: $ws-active-4; }
-    &.ws5 { color: $ws-active-5; }
-    &.ws6 { color: $ws-active-6; }
+    &.ws0 { color: $ws-active-0; background-color: rgba($ws-active-0, 0.18); border: 1px solid $ws-active-0; }
+    &.ws1 { color: $ws-active-1; background-color: rgba($ws-active-1, 0.18); border: 1px solid $ws-active-1; }
+    &.ws2 { color: $ws-active-2; background-color: rgba($ws-active-2, 0.18); border: 1px solid $ws-active-2; }
+    &.ws3 { color: $ws-active-3; background-color: rgba($ws-active-3, 0.18); border: 1px solid $ws-active-3; }
+    &.ws4 { color: $ws-active-4; background-color: rgba($ws-active-4, 0.18); border: 1px solid $ws-active-4; }
+    &.ws5 { color: $ws-active-5; background-color: rgba($ws-active-5, 0.18); border: 1px solid $ws-active-5; }
+    &.ws6 { color: $ws-active-6; background-color: rgba($ws-active-6, 0.18); border: 1px solid $ws-active-6; }
   }
 
   &.inactive {
-    &.ws0 { color: $ws-inactive-0; }
-    &.ws1 { color: $ws-inactive-1; }
-    &.ws2 { color: $ws-inactive-2; }
-    &.ws3 { color: $ws-inactive-3; }
-    &.ws4 { color: $ws-inactive-4; }
-    &.ws5 { color: $ws-inactive-5; }
-    &.ws6 { color: $ws-inactive-6; }
+    &.ws0 { color: $ws-inactive-0; border: 1px solid rgba($ws-inactive-0, 0.7); }
+    &.ws1 { color: $ws-inactive-1; border: 1px solid rgba($ws-inactive-1, 0.7); }
+    &.ws2 { color: $ws-inactive-2; border: 1px solid rgba($ws-inactive-2, 0.7); }
+    &.ws3 { color: $ws-inactive-3; border: 1px solid rgba($ws-inactive-3, 0.7); }
+    &.ws4 { color: $ws-inactive-4; border: 1px solid rgba($ws-inactive-4, 0.7); }
+    &.ws5 { color: $ws-inactive-5; border: 1px solid rgba($ws-inactive-5, 0.7); }
+    &.ws6 { color: $ws-inactive-6; border: 1px solid rgba($ws-inactive-6, 0.7); }
+
+    &:hover {
+      background-color: rgba($white, 0.06);
+    }
   }
+}
+
+.workspace .clients {
+  margin-left: 2px;
 }
 
 .urgent-icon, .bell-icon {

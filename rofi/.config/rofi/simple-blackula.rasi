@@ -1,0 +1,209 @@
+* {
+  font: "ComicCode Nerd Font 16";
+
+  /*
+   * Blackula
+   *
+   * Pure black surfaces with Dracula accents.
+   */
+
+  background : #000000;
+  surface    : #000000;
+  elevated   : #191A21;
+  selection  : #21222C;
+  selection-muted : #21222C80;
+
+  fg         : #F8F8F2;
+  fg-muted   : #ABB2BF;
+  comment    : #6272A4;
+
+  red        : #FF5555;
+  orange     : #FFB86C;
+  yellow     : #F1FA8C;
+  green      : #50FA7B;
+  purple     : #BD93F9;
+  cyan       : #8BE9FD;
+  pink       : #FF79C6;
+
+  border     : #44475a;
+
+  accent     : @pink;
+  urgent     : @yellow;
+
+  background-color : transparent;
+  text-color       : @fg;
+
+  margin  : 0;
+  padding : 0;
+  spacing : 0;
+}
+
+element-icon,
+element-text,
+scrollbar {
+  cursor: pointer;
+}
+
+/*
+ * Main window
+ */
+window {
+  location : north;
+  anchor   : north;
+  
+  width    : 25%;
+  y-offset : 25%;
+
+  background-color : @background;
+
+  border       : 1px;
+  border-color : @border;
+}
+
+/*
+ * Search
+ */
+inputbar {
+  spacing  : 8px;
+  padding  : 4px 8px;
+  margin  : 4px 4px 4px 4px;
+  children : [ icon-search, entry ];
+
+  border       : 1px;
+  border-color : @border;
+
+  background-color: @selection-muted;
+}
+
+icon-search,
+entry,
+element-icon,
+element-text {
+  vertical-align: 0.5;
+}
+
+icon-search {
+  expand   : false;
+  filename : "search-symbolic";
+  size     : 14px;
+
+  text-color: @pink;
+}
+
+entry {
+  text-color       : @fg;
+  background-color : #21222C00;
+}
+
+/*
+ * Message / prompt text
+ */
+textbox {
+  padding          : 4px 8px;
+  text-color       : @fg-muted;
+  background-color : @background;
+}
+
+/*
+ * Results
+ */
+listview {
+  padding      : 4px 0px;
+  columns      : 1;
+  scrollbar    : true;
+  fixed-height : false;
+  dynamic      : true;
+
+  background-color: @background;
+}
+
+/*
+ * Individual entries
+ */
+element {
+  padding : 4px 8px;
+  spacing : 8px;
+  margin  : 0px 0px 0px 4px;
+
+  background-color: @background;
+}
+
+element normal normal {
+  text-color       : @fg;
+  background-color : @background;
+}
+
+element alternate normal {
+  text-color       : @fg;
+  background-color : @background;
+}
+
+/*
+ * Urgent
+ */
+element normal urgent {
+  text-color: @urgent;
+}
+
+element alternate urgent {
+  text-color: @urgent;
+}
+
+/*
+ * Active
+ */
+element normal active {
+  text-color: @accent;
+}
+
+element alternate active {
+  text-color: @accent;
+}
+
+/*
+ * Selected item.
+ *
+ * Keep the background almost black instead of filling the
+ * entire row with a bright Dracula color.
+ */
+element selected {
+  text-color       : @fg;
+  background-color : @elevated;
+}
+
+element selected normal {
+  text-color       : @fg;
+  background-color : @elevated;
+}
+
+element selected active {
+  text-color       : @pink;
+  background-color : @elevated;
+}
+
+element selected urgent {
+  text-color       : @yellow;
+  background-color : @elevated;
+}
+
+/*
+ * Icons
+ */
+element-icon {
+  size: 0.8em;
+}
+
+element-text {
+  text-color: inherit;
+}
+
+/*
+ * Scrollbar
+ */
+scrollbar {
+  handle-width : 4px;
+  handle-color : @border;
+  padding      : 0 4px;
+
+  background-color: @background;
+}

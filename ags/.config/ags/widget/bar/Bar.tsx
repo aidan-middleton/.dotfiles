@@ -69,14 +69,38 @@ type MetricProps = {
 }
 
 const METRIC_SEGMENTS = 10
-const METRIC_ZONE_LOW = 0.6
-const METRIC_ZONE_MID = 0.8
 
-function segmentZone(index: number) {
-    const pos = (index + 1) / METRIC_SEGMENTS
-    if (pos <= METRIC_ZONE_LOW) return "low"
-    if (pos <= METRIC_ZONE_MID) return "mid"
-    return "high"
+// const DRACULA_GRADIENT = ["#bd93f9", "#8be9fd", "#50fa7b", "#f1fa8c", "#ffb86c", "#ff5555"]
+const DRACULA_GRADIENT = ["#bd93f9", "#8be9fd", "#50fa7b", "#f1fa8c" ]
+
+function hexToRgb(hex: string): [number, number, number] {
+    const n = parseInt(hex.slice(1), 16)
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+function rgbToHex([r, g, b]: [number, number, number]): string {
+    return `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`
+}
+
+function lerp(a: number, b: number, t: number) {
+    return a + (b - a) * t
+}
+
+function gradientColor(stops: string[], t: number): string {
+    const scaled = Math.min(1, Math.max(0, t)) * (stops.length - 1)
+    const i = Math.min(stops.length - 2, Math.floor(scaled))
+    const localT = scaled - i
+    const rgbA = hexToRgb(stops[i])
+    const rgbB = hexToRgb(stops[i + 1])
+    return rgbToHex([
+        lerp(rgbA[0], rgbB[0], localT),
+        lerp(rgbA[1], rgbB[1], localT),
+        lerp(rgbA[2], rgbB[2], localT),
+    ])
+}
+
+function segmentColor(index: number) {
+    return gradientColor(DRACULA_GRADIENT, (index + 1) / METRIC_SEGMENTS)
 }
 
 const decoder = new TextDecoder()
@@ -170,7 +194,7 @@ function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
 
 function VolumeMetric({label, value, onChangeValue}: VolumeMetricProps) {
     return (
-        <box class="metric volume" spacing={6}>
+        <box class="metric volume" spacing={2}>
             <box class="label">
                 <label label={label}/>
             </box>
@@ -195,12 +219,16 @@ function Metric({icon, value}: MetricProps) {
         <box class="metric" spacing={4}>
             <label class="metric-icon" label={icon}/>
             <box class="metric-bar" spacing={2} valign={Gtk.Align.CENTER}>
-                {Array.from({length: METRIC_SEGMENTS}, (_, i) => (
-                    <box
-                        class={filled.as((f) => `segment ${segmentZone(i)}${i < f ? " filled" : ""}`)}
-                        valign={Gtk.Align.CENTER}
-                    />
-                ))}
+                {Array.from({length: METRIC_SEGMENTS}, (_, i) => {
+                    const color = segmentColor(i)
+                    return (
+                        <box
+                            class={filled.as((f) => `segment${i < f ? " filled" : ""}`)}
+                            css={filled.as((f) => (i < f ? `background-color: ${color};` : ""))}
+                            valign={Gtk.Align.CENTER}
+                        />
+                    )
+                })}
             </box>
             <label class="metric-percentage" label={percentage}/>
         </box>

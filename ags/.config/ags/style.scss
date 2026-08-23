@@ -90,21 +90,6 @@ window.bar {
   border-color: transparent;
 }
 
-.metric-bar .segment.low.filled {
-  background-color: $green;
-  box-shadow: 0 0 4px rgba($green, 0.65);
-}
-
-.metric-bar .segment.mid.filled {
-  background-color: $yellow;
-  box-shadow: 0 0 4px rgba($yellow, 0.65);
-}
-
-.metric-bar .segment.high.filled {
-  background-color: $red;
-  box-shadow: 0 0 4px rgba($red, 0.65);
-}
-
 .metric-percentage {
   color: $white;
   font-size: 10px;

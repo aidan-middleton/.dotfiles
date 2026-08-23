@@ -48,19 +48,66 @@ window.bar {
 }
 
 // Metrics
-.metric scale trough highlight {
+.metric.volume scale trough highlight {
   all: unset;
   background-color: $white;
   color: $black;
   border-radius: 10px;
 }
 
-.metric scale trough {
+.metric.volume scale trough {
   all: unset;
   background-color: $dark_gray;
   border-radius: 50px;
   min-height: 3px;
   min-width: 50px;
+}
+
+.metric {
+  padding: 0px 6px;
+  border: 1px solid rgba($white, 0.25);
+  border-radius: 6px;
+}
+
+.metric-icon {
+  color: $white;
+  font-size: 12px;
+  margin-right: 1px;
+}
+
+.metric-bar {
+  padding: 0 1px;
+}
+
+.metric-bar .segment {
+  min-width: 2px;
+  min-height: 8px;
+  background-color: rgba($white, 0.06);
+  border: 1px solid rgba($white, 0.1);
+}
+
+.metric-bar .segment.filled {
+  border-color: transparent;
+}
+
+.metric-bar .segment.low.filled {
+  background-color: $green;
+  box-shadow: 0 0 4px rgba($green, 0.65);
+}
+
+.metric-bar .segment.mid.filled {
+  background-color: $yellow;
+  box-shadow: 0 0 4px rgba($yellow, 0.65);
+}
+
+.metric-bar .segment.high.filled {
+  background-color: $red;
+  box-shadow: 0 0 4px rgba($red, 0.65);
+}
+
+.metric-percentage {
+  color: $white;
+  font-size: 10px;
 }
 
 // Workspaces

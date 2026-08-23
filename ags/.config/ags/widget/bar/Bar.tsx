@@ -57,11 +57,26 @@ const workspaces = createBinding(hypr, "workspaces").as((list) =>
     [...list].sort((a, b) => a.id - b.id),
 )
 
-type MetricProps = {
+type VolumeMetricProps = {
     label: string
-    value: Accessor<number> | number
-    interactive?: boolean
-    onChangeValue?: (value: number) => void
+    value: Accessor<number>
+    onChangeValue: (value: number) => void
+}
+
+type MetricProps = {
+    icon: string
+    value: Accessor<number>
+}
+
+const METRIC_SEGMENTS = 10
+const METRIC_ZONE_LOW = 0.6
+const METRIC_ZONE_MID = 0.8
+
+function segmentZone(index: number) {
+    const pos = (index + 1) / METRIC_SEGMENTS
+    if (pos <= METRIC_ZONE_LOW) return "low"
+    if (pos <= METRIC_ZONE_MID) return "mid"
+    return "high"
 }
 
 const decoder = new TextDecoder()
@@ -153,9 +168,9 @@ function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
     )
 }
 
-function Metric({label, value, interactive = false, onChangeValue}: MetricProps) {
+function VolumeMetric({label, value, onChangeValue}: VolumeMetricProps) {
     return (
-        <box class="metric" spacing={6}>
+        <box class="metric volume" spacing={6}>
             <box class="label">
                 <label label={label}/>
             </box>
@@ -163,11 +178,31 @@ function Metric({label, value, interactive = false, onChangeValue}: MetricProps)
                 min={0}
                 max={101}
                 value={value}
-                sensitive={interactive}
+                sensitive
                 widthRequest={60}
                 heightRequest={12}
-                onValueChanged={(self: Astal.Slider) => interactive && onChangeValue?.(self.value)}
+                onValueChanged={(self: Astal.Slider) => onChangeValue(self.value)}
             />
+        </box>
+    )
+}
+
+function Metric({icon, value}: MetricProps) {
+    const filled = value.as((v) => Math.round((Math.max(0, Math.min(100, v)) / 100) * METRIC_SEGMENTS))
+    const percentage = value.as((v) => `${Math.round(Math.max(0, Math.min(100, v)))}%`)
+
+    return (
+        <box class="metric" spacing={4}>
+            <label class="metric-icon" label={icon}/>
+            <box class="metric-bar" spacing={2} valign={Gtk.Align.CENTER}>
+                {Array.from({length: METRIC_SEGMENTS}, (_, i) => (
+                    <box
+                        class={filled.as((f) => `segment ${segmentZone(i)}${i < f ? " filled" : ""}`)}
+                        valign={Gtk.Align.CENTER}
+                    />
+                ))}
+            </box>
+            <label class="metric-percentage" label={percentage}/>
         </box>
     )
 }
@@ -194,17 +229,16 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
                     <box class="tray" spacing={6}>
                         <For each={trayItems}>{(item) => <TrayItem item={item}/>}</For>
                     </box>
-                    <Metric
+                    <VolumeMetric
                         label="VOL"
                         value={volume}
-                        interactive
                         onChangeValue={(v) => {
                             audio.defaultSpeaker.volume = v / 100
                         }}
                     />
-                    <Metric label="MEM" value={mem}/>
-                    <Metric label="DSK" value={disk}/>
-                    <Metric label="CPU" value={cpu}/>
+                    <Metric icon="" value={mem}/>
+                    <Metric icon="" value={disk}/>
+                    <Metric icon="" value={cpu}/>
                     <label label={time}/>
                 </box>
 

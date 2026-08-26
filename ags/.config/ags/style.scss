@@ -69,7 +69,7 @@ window.bar {
 .metric-bar .segment {
   min-width: 2px;
   min-height: 8px;
-  background-color: rgba($white, 0.06);
+  background-color: rgba($white, 0.0);
   border: 1px solid rgba($white, 0.1);
 }
 
@@ -123,11 +123,11 @@ window.bar {
 .mixer-track {
   background-color: rgba($white, 0.06);
   border: 1px solid rgba($white, 0.1);
-  border-radius: 50px;
+  border-radius: 0;
 }
 
 .mixer-fill {
-  border-radius: 50px;
+  border-radius: 0;
 }
 
 .mixer-slider-hit,
@@ -142,8 +142,9 @@ window.bar {
 .mixer-slider-hit slider {
   all: unset;
   background-color: $white;
-  border-radius: 50%;
-  min-width: 10px;
+  border: 1px solid rgba($white, 0.1);
+  border-radius: 0;
+  min-width: 2px;
   min-height: 10px;
   box-shadow: 0 1px 3px rgba($black, 0.6);
 }

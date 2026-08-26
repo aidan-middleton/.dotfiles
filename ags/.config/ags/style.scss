@@ -15,7 +15,6 @@ $dark_magenta:  #612e4b;
 $cyan:          #8BE9FD;
 $dark_cyan:     #355960;
 
-// Workspace Colors
 $ws-active-0:   $red;
 $ws-active-1:   $green;
 $ws-active-2:   $blue;
@@ -32,14 +31,12 @@ $ws-inactive-4: $dark_blue;
 $ws-inactive-5: $dark_magenta;
 $ws-inactive-6: $dark_cyan;
 
-// Global Reset
 * {
   all: unset;
   font-family: "ComicCode Nerd Font";
   font-size: 12px;
 }
 
-// Bar
 window.bar {
   background-color: $black;
   color: $white;
@@ -47,20 +44,10 @@ window.bar {
   border: 1px solid #44475A;
 }
 
-// Metrics
-.metric.volume scale trough highlight {
-  all: unset;
-  background-color: $white;
-  color: $black;
-  border-radius: 10px;
-}
-
-.metric.volume scale trough {
-  all: unset;
-  background-color: $dark_gray;
-  border-radius: 50px;
-  min-height: 3px;
-  min-width: 50px;
+.metric.volume {
+  &:hover, &:checked {
+    background-color: rgba($white, 0.06);
+  }
 }
 
 .metric {
@@ -95,7 +82,76 @@ window.bar {
   font-size: 10px;
 }
 
-// Workspaces
+.volume-mixer {
+  padding: 6px;
+  min-width: 240px;
+}
+
+.mixer-row {
+  padding: 2px 0;
+}
+
+.mixer-icon-button {
+  padding: 1px;
+  border-radius: 4px;
+
+  &:hover {
+    background-color: rgba($white, 0.08);
+  }
+}
+
+.mixer-icon {
+  color: $white;
+  font-size: 12px;
+  margin-right: 1px;
+}
+
+.mixer-app-icon {
+  margin-right: 1px;
+}
+
+.mixer-label {
+  color: $white;
+  font-size: 12px;
+}
+
+.mixer-percentage {
+  color: $white;
+  font-size: 10px;
+}
+
+.mixer-track {
+  background-color: rgba($white, 0.06);
+  border: 1px solid rgba($white, 0.1);
+  border-radius: 50px;
+}
+
+.mixer-fill {
+  border-radius: 50px;
+}
+
+.mixer-slider-hit,
+.mixer-slider-hit trough,
+.mixer-slider-hit trough highlight {
+  all: unset;
+  background: none;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mixer-slider-hit slider {
+  all: unset;
+  background-color: $white;
+  border-radius: 50%;
+  min-width: 10px;
+  min-height: 10px;
+  box-shadow: 0 1px 3px rgba($black, 0.6);
+}
+
+.mixer-slider-hit slider:hover {
+  background-color: $cyan;
+}
+
 .workspaces {
   padding: 2px;
 }
@@ -137,7 +193,6 @@ window.bar {
   margin-right: 2px;
 }
 
-// Tray menu popovers
 popover {
   > contents {
     background-color: #000000;
@@ -178,4 +233,16 @@ popover separator {
   min-height: 1px;
   background-color: #44475A;
   margin: 4px 1px;
+}
+
+.tray {
+  padding: 0px 6px;
+  border: 1px solid rgba($white, 0.25);
+  border-radius: 6px;
+}
+
+.clock {
+  padding: 0px 6px;
+  border: 1px solid rgba($white, 0.25);
+  border-radius: 6px;
 }

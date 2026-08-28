@@ -25,6 +25,7 @@ export CARGO_HOME="$XDG_DATA_HOME"/cargo
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
 export DOTNET_CLI_HOME="$XDG_DATA_HOME"/dotnet
 export GNUPGHOME="$XDG_DATA_HOME"/gnupg
+export GOPATH="$XDG_DATA_HOME"/go 
 export GRADLE_USER_HOME="$XDG_DATA_HOME"/gradle 
 export MINETEST_USER_PATH="$XDG_DATA_HOME"/minetes
 export NODE_REPL_HISTORY="$XDG_STATE_HOME"/node_repl_historyi

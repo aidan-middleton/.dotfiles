@@ -20,5 +20,7 @@ vim.diagnostic.config({
     underline = true,
 })
 
+vim.opt.showtabline = 1
+
 -- Setup commands
 vim.cmd('colorscheme blackula')

@@ -43,10 +43,10 @@ local DEFAULT_CONFIG = {
    italic_comment = false,
    transparent_bg = false,
    show_end_of_buffer = false,
-   lualine_bg_color = nil,
+   lualine_bg_color = PALETTE.bg,
    colors = PALETTE,
    overrides = {},
-   theme = 'my-theme'
+   theme = 'blackula'
 }
 
 local TRANSPARENTS = {

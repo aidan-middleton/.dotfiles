@@ -41,6 +41,7 @@ const workspaces = createBinding(hypr, "workspaces").as((list) =>
 
 const tray = AstalTray.get_default()!
 const trayItems = createBinding(tray, "items")
+const trayVisible = createComputed(() => trayItems().length > 0)
 
 function TrayItem({item}: { item: AstalTray.TrayItem }) {
     return (
@@ -101,7 +102,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
                 </box>
                 <box $type="center"/>
                 <box class="sidestuff" $type="end" halign={Gtk.Align.END} spacing={2}>
-                    <box class="tray" spacing={6}>
+                    <box class="tray" spacing={6} visible={trayVisible}>
                         <For each={trayItems}>{(item) => <TrayItem item={item}/>}</For>
                     </box>
                     <VolumeWidget/>

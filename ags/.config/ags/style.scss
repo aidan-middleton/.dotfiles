@@ -62,21 +62,6 @@ window.bar {
   margin-right: 1px;
 }
 
-.metric-bar {
-  padding: 0 1px;
-}
-
-.metric-bar .segment {
-  min-width: 2px;
-  min-height: 8px;
-  background-color: rgba($white, 0.0);
-  border: 1px solid rgba($white, 0.1);
-}
-
-.metric-bar .segment.filled {
-  border-color: transparent;
-}
-
 .metric-percentage {
   color: $white;
   font-size: 10px;

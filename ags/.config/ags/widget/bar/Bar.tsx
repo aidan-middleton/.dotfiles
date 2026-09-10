@@ -109,7 +109,10 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
                     <Metric icon="" value={mem()}/>
                     <Metric icon="" value={cpu()}/>
                     <Metric icon="" value={disk()}/>
-                    <label class="clock" label={time()}/>
+                    <box class="clock" spacing={4}>
+                        <label class="clock-icon" label="" />
+                        <label label={time()}/>
+                    </box>
                 </box>
 
             </centerbox>

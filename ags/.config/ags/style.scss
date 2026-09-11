@@ -1,27 +1,27 @@
 // Base Colors
-$black:         #000000;
-$white:         #F8F8F2;
-$dark_gray:     #2C2B31;
-$red:           #FF5555;
-$dark_red:      #612020;
-$green:         #50FA7B;
-$dark_green:    #1e5f2f;
-$blue:          #BD93F9;
-$dark_blue:     #48385F;
-$yellow:        #F1FA8C;
-$dark_yellow:   #5c5f35;
-$magenta:       #FF79C6;
-$dark_magenta:  #612e4b;
-$cyan:          #8BE9FD;
-$dark_cyan:     #355960;
+$black: #000000;
+$white: #F8F8F2;
+$dark_gray: #2C2B31;
+$red: #FF5555;
+$dark_red: #612020;
+$green: #50FA7B;
+$dark_green: #1e5f2f;
+$blue: #BD93F9;
+$dark_blue: #48385F;
+$yellow: #F1FA8C;
+$dark_yellow: #5c5f35;
+$magenta: #FF79C6;
+$dark_magenta: #612e4b;
+$cyan: #8BE9FD;
+$dark_cyan: #355960;
 
-$ws-active-0:   $red;
-$ws-active-1:   $green;
-$ws-active-2:   $blue;
-$ws-active-3:   $yellow;
-$ws-active-4:   $blue;
-$ws-active-5:   $magenta;
-$ws-active-6:   $cyan;
+$ws-active-0: $red;
+$ws-active-1: $green;
+$ws-active-2: $blue;
+$ws-active-3: $yellow;
+$ws-active-4: $blue;
+$ws-active-5: $magenta;
+$ws-active-6: $cyan;
 
 $ws-inactive-0: $dark_red;
 $ws-inactive-1: $dark_green;
@@ -73,7 +73,9 @@ window.bar {
 }
 
 .mixer-row {
-  padding: 2px 0;
+  border: 1px solid rgba($white, 0.25);
+  border-radius: 6px;
+  padding: 2px 6px;
 }
 
 .mixer-icon-button {
@@ -105,14 +107,31 @@ window.bar {
   font-size: 10px;
 }
 
-.mixer-track {
+.mixer-slider trough {
   background-color: rgba($white, 0.06);
   border: 1px solid rgba($white, 0.1);
-  border-radius: 0;
+  min-height: 6px;
+  background-clip: content-box;
+  border-radius: 50px;
+  min-width: 200px;
+
 }
 
-.mixer-fill {
-  border-radius: 0;
+.mixer-slider highlight {
+  border-radius: 50px;
+  color: #44475A;
+  background-color: #44475A;
+
+}
+
+.mixer-slider slider {
+  all: unset;
+  background-color: $white;
+  border-radius: 50%;
+  min-width: 10px;
+  min-height: 10px;
+  margin: -4px;
+  box-shadow: 0 1px 3px rgba($black, 0.6);
 }
 
 .mixer-slider-hit,
@@ -127,10 +146,10 @@ window.bar {
 .mixer-slider-hit slider {
   all: unset;
   background-color: $white;
-  border: 1px solid rgba($white, 0.1);
-  border-radius: 0;
-  min-width: 2px;
+  border-radius: 50%;
+  min-width: 10px;
   min-height: 10px;
+  margin: -6;
   box-shadow: 0 1px 3px rgba($black, 0.6);
 }
 
@@ -147,23 +166,84 @@ window.bar {
   border-radius: 6px;
 
   &.active {
-    &.ws0 { color: $ws-active-0; background-color: rgba($ws-active-0, 0.18); border: 1px solid $ws-active-0; }
-    &.ws1 { color: $ws-active-1; background-color: rgba($ws-active-1, 0.18); border: 1px solid $ws-active-1; }
-    &.ws2 { color: $ws-active-2; background-color: rgba($ws-active-2, 0.18); border: 1px solid $ws-active-2; }
-    &.ws3 { color: $ws-active-3; background-color: rgba($ws-active-3, 0.18); border: 1px solid $ws-active-3; }
-    &.ws4 { color: $ws-active-4; background-color: rgba($ws-active-4, 0.18); border: 1px solid $ws-active-4; }
-    &.ws5 { color: $ws-active-5; background-color: rgba($ws-active-5, 0.18); border: 1px solid $ws-active-5; }
-    &.ws6 { color: $ws-active-6; background-color: rgba($ws-active-6, 0.18); border: 1px solid $ws-active-6; }
+    &.ws0 {
+      color: $ws-active-0;
+      background-color: rgba($ws-active-0, 0.18);
+      border: 1px solid $ws-active-0;
+    }
+
+    &.ws1 {
+      color: $ws-active-1;
+      background-color: rgba($ws-active-1, 0.18);
+      border: 1px solid $ws-active-1;
+    }
+
+    &.ws2 {
+      color: $ws-active-2;
+      background-color: rgba($ws-active-2, 0.18);
+      border: 1px solid $ws-active-2;
+    }
+
+    &.ws3 {
+      color: $ws-active-3;
+      background-color: rgba($ws-active-3, 0.18);
+      border: 1px solid $ws-active-3;
+    }
+
+    &.ws4 {
+      color: $ws-active-4;
+      background-color: rgba($ws-active-4, 0.18);
+      border: 1px solid $ws-active-4;
+    }
+
+    &.ws5 {
+      color: $ws-active-5;
+      background-color: rgba($ws-active-5, 0.18);
+      border: 1px solid $ws-active-5;
+    }
+
+    &.ws6 {
+      color: $ws-active-6;
+      background-color: rgba($ws-active-6, 0.18);
+      border: 1px solid $ws-active-6;
+    }
   }
 
   &.inactive {
-    &.ws0 { color: $ws-inactive-0; border: 1px solid rgba($ws-inactive-0, 0.7); }
-    &.ws1 { color: $ws-inactive-1; border: 1px solid rgba($ws-inactive-1, 0.7); }
-    &.ws2 { color: $ws-inactive-2; border: 1px solid rgba($ws-inactive-2, 0.7); }
-    &.ws3 { color: $ws-inactive-3; border: 1px solid rgba($ws-inactive-3, 0.7); }
-    &.ws4 { color: $ws-inactive-4; border: 1px solid rgba($ws-inactive-4, 0.7); }
-    &.ws5 { color: $ws-inactive-5; border: 1px solid rgba($ws-inactive-5, 0.7); }
-    &.ws6 { color: $ws-inactive-6; border: 1px solid rgba($ws-inactive-6, 0.7); }
+    &.ws0 {
+      color: $ws-inactive-0;
+      border: 1px solid rgba($ws-inactive-0, 0.7);
+    }
+
+    &.ws1 {
+      color: $ws-inactive-1;
+      border: 1px solid rgba($ws-inactive-1, 0.7);
+    }
+
+    &.ws2 {
+      color: $ws-inactive-2;
+      border: 1px solid rgba($ws-inactive-2, 0.7);
+    }
+
+    &.ws3 {
+      color: $ws-inactive-3;
+      border: 1px solid rgba($ws-inactive-3, 0.7);
+    }
+
+    &.ws4 {
+      color: $ws-inactive-4;
+      border: 1px solid rgba($ws-inactive-4, 0.7);
+    }
+
+    &.ws5 {
+      color: $ws-inactive-5;
+      border: 1px solid rgba($ws-inactive-5, 0.7);
+    }
+
+    &.ws6 {
+      color: $ws-inactive-6;
+      border: 1px solid rgba($ws-inactive-6, 0.7);
+    }
 
     &:hover {
       background-color: rgba($white, 0.06);
@@ -210,6 +290,7 @@ menuitem {
 
 modelbutton {
   color: #F8F8F2;
+
   &:hover {
     background-color: #191A21;
   }

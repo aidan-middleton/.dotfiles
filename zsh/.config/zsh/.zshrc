@@ -188,3 +188,5 @@ source $ZDOTDIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source $ZDOTDIR/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 [ -f "/home/aidan/.local/share/ghcup/env" ] && . "/home/aidan/.local/share/ghcup/env" # ghcup-env
+# Vite+ bin (https://viteplus.dev)
+. "/home/aidan/.config/vite-plus/env"

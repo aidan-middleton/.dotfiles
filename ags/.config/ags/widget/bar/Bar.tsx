@@ -10,6 +10,7 @@ import {createPoll} from "ags/time"
 import {classIcon} from "../../lib/icon"
 import {VolumeWidget} from "../volume/Volume"
 import {Metric, mem, cpu, disk} from "../metric/Metric"
+import {LayoutWidget} from "./Layout"
 
 const hypr = AstalHyprland.get_default()!
 
@@ -69,12 +70,12 @@ function WorkspaceButton({ws}: { ws: AstalHyprland.Workspace }) {
     return (
         <button class={className} onClicked={() => focusWorkspace(ws.id)}>
             <box spacing={4}>
-                <label class="urgent-icon" visible={urgent} label=""/>
-                <label class="bell-icon" visible={bell} label=""/>
+                <image class="urgent-icon" visible={urgent} iconName="dialog-warning-symbolic" pixelSize={12}/>
+                <image class="bell-icon" visible={bell} iconName="preferences-system-notifications-symbolic" pixelSize={12}/>
                 <label label={createBinding(ws, "name")}/>
                 <box class="clients" spacing={2} visible={hasClients}>
                     <For each={clients}>
-                        {(client) => <image gicon={classIcon(client.class)} pixelSize={12}/>}
+                        {(client) => <image gicon={createBinding(client, "class").as(classIcon)} pixelSize={12}/>}
                     </For>
                 </box>
             </box>
@@ -96,8 +97,11 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
             application={app}
         >
             <centerbox cssName="centerbox">
-                <box class="workspaces" $type="start" spacing={2}>
-                    <For each={workspaces}>{(ws) => <WorkspaceButton ws={ws}/>}</For>
+                <box $type="start" spacing={2}>
+                    <LayoutWidget/>
+                    <box class="workspaces" spacing={2}>
+                        <For each={workspaces}>{(ws) => <WorkspaceButton ws={ws}/>}</For>
+                    </box>
                 </box>
                 <box $type="center"/>
                 <box class="sidestuff" $type="end" halign={Gtk.Align.END} spacing={2}>

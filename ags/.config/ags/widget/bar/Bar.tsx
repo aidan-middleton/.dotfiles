@@ -10,7 +10,6 @@ import {createPoll} from "ags/time"
 import {classIcon} from "../../lib/icon"
 import {VolumeWidget} from "../volume/Volume"
 import {Metric, mem, cpu, disk} from "../metric/Metric"
-import {LayoutWidget} from "./Layout"
 
 const hypr = AstalHyprland.get_default()!
 
@@ -97,11 +96,8 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
             application={app}
         >
             <centerbox cssName="centerbox">
-                <box $type="start" spacing={2}>
-                    <LayoutWidget/>
-                    <box class="workspaces" spacing={2}>
-                        <For each={workspaces}>{(ws) => <WorkspaceButton ws={ws}/>}</For>
-                    </box>
+                <box class="workspaces" $type="start" spacing={2}>
+                    <For each={workspaces}>{(ws) => <WorkspaceButton ws={ws}/>}</For>
                 </box>
                 <box $type="center"/>
                 <box class="sidestuff" $type="end" halign={Gtk.Align.END} spacing={2}>

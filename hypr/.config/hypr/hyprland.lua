@@ -291,6 +291,23 @@ hl.config({
 ---------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Binds/
+local layouts = { "dwindle", "master", "scrolling" }
+
+-- Pick the tiling layout for the workspace focused when the menu was opened.
+local function layout_menu()
+    local ws = hl.get_active_workspace()
+    if not ws then return end
+    local rows, row = {}, 0
+    for i, layout in ipairs(layouts) do
+        rows[i] = layout .. [[\0icon\037]] .. os.getenv("HOME") .. "/.config/rofi/icons/layout-" .. layout .. ".svg"
+        if layout == ws.tiled_layout then row = i - 1 end
+    end
+    hl.exec_cmd(string.format(
+        [[printf '%s\n' | rofi -dmenu -show-icons -i -no-custom -p layout -selected-row %d -a %d | xargs -r -I{} hyprctl eval "hl.workspace_rule({ workspace = '%s', layout = '{}' })"]],
+        table.concat(rows, [[\n]]), row, row, ws.config_name
+    ))
+end
+
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
@@ -301,6 +318,7 @@ hl.bind(mainMod .. " + E",   hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Tab",    hl.dsp.exec_cmd(window))
+hl.bind(mainMod .. " + T",      layout_menu)
 hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J",   hl.dsp.layout("togglesplit")) -- dwindle
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
@@ -434,6 +452,16 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
+})
+
+-- xembedsniproxy's tray container is a black 32x32 window that only hides itself via _NET_WM_WINDOW_OPACITY (KWin-only)
+hl.window_rule({
+    name  = "windowrule-xembedsniproxy",
+    match = { class = "^$", title = "^$", xwayland = true, float = true },
+    opacity     = "0",
+    no_blur     = true,
+    no_shadow   = true,
+    border_size = 0,
 })
 
 -- Matlab

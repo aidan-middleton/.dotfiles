@@ -271,22 +271,6 @@ tooltip {
   margin-right: 2px;
 }
 
-.layout {
-  min-width: 16px;
-  padding: 0px 5px;
-  border: 1px solid rgba($white, 0.25);
-  border-radius: 6px;
-  margin: 2px 0px 2px 2px;
-
-  &:hover {
-    background-color: rgba($white, 0.06);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-  }
-}
-
 popover {
   > contents {
     background-color: #000000;

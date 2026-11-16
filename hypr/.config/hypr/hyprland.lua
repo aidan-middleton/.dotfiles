@@ -316,7 +316,7 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M",      hl.dsp.exit())
 hl.bind(mainMod .. " + E",   hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })
 hl.bind(mainMod .. " + Tab",    hl.dsp.exec_cmd(window))
 hl.bind(mainMod .. " + T",      layout_menu)
 hl.bind(mainMod .. " + P",      hl.dsp.window.pseudo())
@@ -643,4 +643,3 @@ hl.window_rule({
     float = false,
     tile  = true,
 })
-

@@ -12,6 +12,7 @@ require('languages.lua')
 require('languages.python')
 require('languages.rust')
 require('languages.markdown')
+require('languages.zig')
 require('languages.sonar')
 
 require('plugins.cmp')

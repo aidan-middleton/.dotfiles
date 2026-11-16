@@ -18,6 +18,7 @@ local ensure = {
     "tsx",
     "regex",
     "jsdoc",
+    "zig",
 }
 
 local installed = configs.get_installed()

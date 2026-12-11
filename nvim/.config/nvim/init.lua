@@ -15,6 +15,7 @@ require('languages.markdown')
 require('languages.zig')
 require('languages.sonar')
 
+require('plugins.bufferline')
 require('plugins.cmp')
 require('plugins.cmp-lsp')
 require('plugins.cmp-snip')

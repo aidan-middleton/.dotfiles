@@ -12,11 +12,21 @@ vim.keymap.set("n", "<leader>e", "<Cmd>Neotree<CR>")
 
 require("neo-tree").setup({
     window = {
-        position = "float",
-        width = 80,
-        height = 20,
-        popup = {
-            border = "rounded",
+        position = "left",
+    },
+    event_handlers = {
+        {
+            -- the tree opens full-height, so push an open terminal back under it
+            event = "neo_tree_window_after_open",
+            handler = function()
+                for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "snacks_terminal" then
+                        local height = vim.api.nvim_win_get_height(win)
+                        vim.api.nvim_win_call(win, function() vim.cmd.wincmd("J") end)
+                        vim.api.nvim_win_set_height(win, height)
+                    end
+                end
+            end,
         },
     },
     default_component_configs = {

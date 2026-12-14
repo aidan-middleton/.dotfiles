@@ -34,6 +34,7 @@ require('plugins.render-markdown')
 require('plugins.snacks')
 require('plugins.telescope')
 require('plugins.treesitter')
+require('plugins.treesitter-context')
 
 -- last: patches the plugins above
 require('plugins.real-icons')

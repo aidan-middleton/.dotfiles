@@ -7,6 +7,7 @@ vim.opt.tabstop = 4
 vim.opt.termguicolors = true
 vim.opt.undofile = true
 vim.opt.colorcolumn = '80,100'
+vim.opt.scrolloff = 5
 
 vim.opt.foldmethod = 'indent'
 vim.opt.foldlevel = 99

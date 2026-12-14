@@ -1,19 +1,10 @@
 {
-    "[cpp]": {
-        "editor.semanticHighlighting.enabled": true,
-        "editor.stickyScroll.defaultModel": "foldingProviderModel",
-        "editor.suggest.insertMode": "replace",
-        "editor.wordBasedSuggestions": "off"
-    },
-    "[python]": {
-        "diffEditor.ignoreTrimWhitespace": false,
-        "editor.defaultColorDecorators": "never",
-        "editor.formatOnType": true,
-        "editor.wordBasedSuggestions": "off"
-    },
-    "C_Cpp.default.cppStandard": "c++17",
-    "chat.commandCenter.enabled": false,
-    "chat.disableAIFeatures": true,
+
+    ////////////////////////////////////////////////////////////////////////////
+    //                                                                        //
+    //                           EDITOR SETTINGS                              //
+    //                                                                        //
+    ////////////////////////////////////////////////////////////////////////////
     "diffEditor.hideUnchangedRegions.enabled": true,
     "editor.bracketPairColorization.enabled": false,
     "editor.codeActionsOnSave": {
@@ -36,28 +27,10 @@
     "explorer.autoReveal": false,
     "extensions.ignoreRecommendations": true,
     "files.autoSave": "afterDelay",
-    "github.copilot.enable": {
-        "*": false,
-        "markdown": false,
-        "plaintext": false,
-        "scminput": false
-    },
-    // Import order: normal imports first, static imports last
-    "java.completion.importOrder": [
-        "java",
-        "javax",
-        "org",
-        "com",
-        "#"
-    ],
-    // Disable wildcard imports
-    "java.imports.starThreshold": 9999,
-    "java.imports.staticStarThreshold": 9999,
-    "python.defaultInterpreterPath": "/bin/python",
+        "python.defaultInterpreterPath": "/bin/python",
     "terminal.integrated.fontSize": 20,
-    "window.commandCenter": false,
-    "window.customTitleBarVisibility": "never",
-    "window.menuBarVisibility": "hidden",
+    "window.commandCenter": true,
+    // "window.menuBarVisibility": "hidden",
     "window.menuStyle": "custom",
     "window.titleBarStyle": "native",
     "window.zoomLevel": 1,
@@ -87,18 +60,71 @@
     },
     "workbench.colorTheme": "Dracula Theme",
     "workbench.editor.enablePreview": false,
-    "workbench.layoutControl.enabled": false,
+    "workbench.layoutControl.enabled": true,
     "workbench.panel.showLabels": false,
     "workbench.startupEditor": "none",
     "workbench.tree.indent": 16,
     "workbench.activityBar.compact": true,
     "workbench.iconTheme": "flow-deep",
+    // AI
+    "chat.commandCenter.enabled": false,
+    "chat.disableAIFeatures": true,
+    "github.copilot.enable": {
+        "*": false,
+        "markdown": false,
+        "plaintext": false,
+        "scminput": false
+    },
+    // Prettier
+    "prettier.tabWidth": 4,
+
+    "prettier.printWidth": 120,
+    ////////////////////////////////////////////////////////////////////////////
+    //                                                                        //
+    //                          LANGUAGE SETTINGS                             //
+    //                                                                        //
+    ////////////////////////////////////////////////////////////////////////////
+
+    //
+    // CPP
+    //
+    "[cpp]": {
+        "editor.semanticHighlighting.enabled": true,
+        "editor.stickyScroll.defaultModel": "foldingProviderModel",
+        "editor.suggest.insertMode": "replace",
+        "editor.wordBasedSuggestions": "off"
+    },
+    "C_Cpp.default.cppStandard": "c++17",
+    //
+    // PYTHON
+    //
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.defaultColorDecorators": "never",
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    //
+    // JAVA
+    //
+    // Import order: normal imports first, static imports last
+    "java.completion.importOrder": [
+        "java",
+        "javax",
+        "org",
+        "com",
+        "#"
+    ],
+    // Disable wildcard imports
+    "java.imports.starThreshold": 9999,
+    "java.imports.staticStarThreshold": 9999,
+    //
+    // JAVA/HTML SCRIPT
+    //
     "[javascript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
-    "prettier.tabWidth": 4,
     "[html]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "vscode.html-language-features"
     },
-    "prettier.printWidth": 120
 }
